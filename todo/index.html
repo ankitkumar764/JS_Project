@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <!-- Humari apni CSS styling file ka link yaha laga diya hai -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Ek dabba (Container) jiske andar saara list ka content centere rhega -->
+    <div class="todo-container">
+        
+        <h2>Meri To-Do List 📝</h2> <!-- Heading title -->
+        
+        <!-- Yaha User naya kaam (task) Type kar sakta hai aur Add button dobaa skta hai -->
+        <div class="input-section">
+            <input type="text" id="task-input" placeholder="Naya task likhein..."> <!-- Type Karne Wala Dabba -->
+            <button id="add-btn">Add Task</button> <!-- Ek button Add click kelyen -->
+        </div>
+        
+        <!-- Ye vo khali Box ('ul' ul tag) hai. JS automatically har baar naye <li> iske ansar daleega! -->
+        <ul id="task-list">
+            <!-- Naye Tasks yahan automatically add honge JS se -->
+        </ul>
+
+    </div>
+
+    <!-- JS (logic) file ek dum end main link ki gayi hai load fast krne ke liye -->
+    <script src="script.js"></script>
+</body>
+</html>

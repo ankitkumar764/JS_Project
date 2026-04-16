@@ -1,0 +1,130 @@
+/* Ek dum simple aur aasan reset CSS taaki sabhi browsers par page same dikhe */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Poori webpage ka background aur alignment */
+body {
+    background-color: #a8d5ba; /* Halka green ghaas (grass) jaisa aaramdayak background */
+    font-family: 'Arial', sans-serif; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Puri screen lambai (height) cover kare */
+    transition: background 0.8s ease; /* Jab bhi backkground color badlega (win pe) to smoothly badlega */
+}
+
+/* Content ko center me laane wali vajah aur winner glow effect ke liye theek kiya */
+.container {
+    text-align: center; 
+    padding: 30px;
+    border-radius: 15px;
+    transition: all 0.5s ease;
+}
+
+/* Main Whack 'A' Mole ki heading design */
+h1 {
+    font-size: 3rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px #fff; 
+}
+
+/* Naye Scores panel ki styling taaki do scores left and right me saaf dhikhe */
+.scores-panel {
+    display: flex; /* Taaki items ek sidh (row) me lag jaye */
+    justify-content: center; /* Dono ko center me laney ke lie */
+    gap: 30px; /* Dono (Score aur High Score) k beech faasla/doorii */
+    margin-bottom: 25px;
+}
+
+/* Common Font styles Score text ke liye */
+.score-container, .high-score-container {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Current Game Score (Chalu Match ka) Orange Rang */
+.score-container {
+    color: #d35400; 
+}
+
+/* High Score (Purana record) ka text Blue Rang */
+.high-score-container {
+    color: #2980b9; 
+}
+
+/* "Start Game" Button ki Design */
+.start-btn {
+    background-color: #e74c3c; 
+    color: white; 
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: 0.3s; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
+}
+
+.start-btn:hover {
+    background-color: #c0392b; 
+    transform: translateY(-2px); 
+}
+
+/* --- GAME BOARD KI DESIGN (jaha Asli Khel Hoga) --- */
+
+/* 6 holes ka pura Game Board (Grid system) */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px); 
+    grid-template-rows: repeat(2, 120px);    
+    gap: 20px; 
+    justify-content: center;
+    /* Special Hathode ka pointer (mouse cursor)! Online ek halki PNG use ki gayi hai */
+    cursor: url("https://img.icons8.com/color/48/000000/hammer.png") 10 30, pointer; 
+}
+
+/* Har ek gaddha jisme mole chhupega */
+.hole {
+    width: 120px;
+    height: 120px;
+    background-color: #8B4513; 
+    border-radius: 50%; 
+    position: relative; 
+    overflow: hidden; 
+    box-shadow: inset 0 10px 15px rgba(0,0,0,0.5); 
+}
+
+/* Mole (Chuha) ka style, basically ek badi emoji use ki gayi hai! */
+.mole {
+    font-size: 80px; 
+    position: absolute; 
+    top: 100%; /* Shuruwaat me: mole poora 100% PEECHE (Neeche) chhupa hua hai */
+    left: 20px; 
+    transition: top 0.3s ease-in-out; 
+    user-select: none; 
+}
+
+/* JAB JS KISI HOLE PE 'up' CLASS KAREGA TAB YE STYLE LGEGA! */
+.hole.up .mole {
+    top: 20px; /* Mole uper aagaya 20px se */
+}
+
+
+/* --- !! SUPER MERA NAYA FEATURE: RECORD TOOTNE WALI DESIGN !! --- */
+
+/* Background gradient used when someone breaks the High Score (Golden/Yellow background) */
+.win-background {
+    background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%) !important;
+}
+
+/* Taja Record bane ke lie pure area me yellow chamak (glow) aa jayegi */
+.win-container-glow {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    background-color: rgba(255, 255, 255, 0.8);
+}

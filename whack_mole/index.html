@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-A-Mole</title>
+    <!-- CSS link kiya gaya hai takki sundar design apply ho -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <!-- Game ka main title yaani Header -->
+        <h1>Whack-A-Mole! 🐹</h1>
+        
+        <!-- Scores dikhane ke liye naya section (Jisme High Score bhi hai) -->
+        <div class="scores-panel">
+            <p class="score-container">Score: <span id="score">0</span></p>
+            <p class="high-score-container">High Score: <span id="high-score">0</span></p>
+        </div>
+        
+        <!-- Game ko chalu karne ke liye Start Button -->
+        <button id="start-btn" class="start-btn">Start Game</button>
+
+        <!-- Ye Game Board hai (jisme 2 rows aur 3 columns me total 6 gaddhe hai) -->
+        <div class="board">
+            <div class="hole" id="hole-0"><div class="mole">🐹</div></div>
+            <div class="hole" id="hole-1"><div class="mole">🐹</div></div>
+            <div class="hole" id="hole-2"><div class="mole">🐹</div></div>
+            <div class="hole" id="hole-3"><div class="mole">🐹</div></div>
+            <div class="hole" id="hole-4"><div class="mole">🐹</div></div>
+            <div class="hole" id="hole-5"><div class="mole">🐹</div></div>
+        </div>
+    </div>
+
+    <!-- Hidden audio element taaki jab naya High Score bane toh Taaliyan (Applause) baje -->
+    <audio id="applause-sound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+
+    <!-- Confetti JS Library taaki High Score tootne par dhamaka (particles) ho! -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- JS (logic) file link ki gayi hai ek dum aakhri me page load hone ke bad -->
+    <script src="script.js"></script>
+</body>
+</html>

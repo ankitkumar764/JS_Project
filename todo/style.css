@@ -1,0 +1,120 @@
+/* Sabse Basic CSS jo default spacing reset karta hai sabhi browsers pr clear dekhane ki lye */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base Body color aur Content ka FlexBox use krk center krna */
+body {
+    background-color: #f4f6f9; /* Shanti priya halka neela-safed rang */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Purii screen ki lmbayi ko cover kr raha haij */
+}
+
+/* List ka main Dabba (white card) design kiye ja rh hai  */
+.todo-container {
+    background-color: white; /* Background safed kardo */
+    width: 400px; /* Dabba 400 pixel chauda hoga fix */
+    padding: 30px; /* Andar ke items aur boundary k beech ka spacing */
+    border-radius: 12px; /* Dabbe k konne bilkul golf / smooth krne ki formula */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* 3D type card dikhane K lie halki parchhayi (shadow) useki hai*/
+}
+
+h2 {
+    text-align: center; /* Heading likhai ka Center alignment */
+    color: #2c3e50;
+    margin-bottom: 20px; /* Niche wle items se durri */
+}
+
+/* Input aur button ek dusre k barabar mai rkhne ka tarika (flexbox) */
+.input-section {
+    display: flex;
+    gap: 10px; /* Gap means input aur button chipke na dono me duri ho 10px */
+    margin-bottom: 25px;
+}
+
+/* Task Type karne ka jo khali box (Dabba) Hai Uski sundarta.. */
+#task-input {
+    flex: 1; /* Matlab wo bachi hui poori lambayi khud gher lega, buttan bna rahega apne size pe. */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none; /* Clicking par jo by default gandi blue line aati hai border p.. vo htadyga */
+}
+
+#task-input:focus {
+    border-color: #3498db; /* Jab User typyng krne isme Click kre, ty iska Border Light Blue rang ka hoyae! */
+}
+
+
+/* "Add" wala button ka Rang or Size Settings  */
+#add-btn {
+    padding: 12px 20px;
+    background-color: #3498db; /* neela color ka buttoon */
+    color: white; /* upar ka text ka white rang */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s; /* Jab mouse upar phire ga - to aram s transition hogi 0.3 sec lgi gai usme.. */
+}
+
+#add-btn:hover {
+    background-color: #2980b9; /* Mouse pherte hi deepblue hoage  */
+}
+
+
+/* -- LIST ITEM WALI REAL DESIGN  -- */
+
+/* Default gol-gol bindia (bullets) ko Hataa raha h ul ka */
+ul {
+    list-style: none; 
+}
+
+/* HaR ek kaamm(Task) <li> ke andar jayega , ye un individual patti ki designn bna raheh j . */
+li {
+    background-color: #f9f9f9; /* halka gary takii dabba alag dhike */
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between; /* Imp*-> Is s Text ek Kone mein or Delete buttOn bilkul Dusre kone mein chljeaeag  */
+    align-items: center; /* dono uper nicbe lk ehaisab se ek dam straight rakene */
+    border-left: 5px solid #3498db; /* Har ek Item card k Left mrn ek khoob surat neeli sidhj Line lg gyi */
+    transition: all 0.3s ease;
+}
+
+.task-text {
+    flex: 1;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    transition: 0.2s;
+}
+
+/* MAGIC WALI CLASS: JS aakr ispe ".completed" chipkaeygee jab task ho gaya - Ty strike ka design dal jaega */
+.completed .task-text {
+    text-decoration: line-through; /* Text k bichon boch Katne wali lakir lagao (Completed dhikne k lie) */
+    color: #888; /* Dhindhala grey kardo jisse dhikhi ki purana h */
+}
+
+/* Khoonkhaar Delete button ki style (Laal Rang) */
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b; /* Mouse jante h thora Khatarnak Lal */
+}

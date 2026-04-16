@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Set encoding to support all characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Make it responsive on mobile screen -->
+    <title>Tic Tac Toe</title> <!-- Title shown on the browser tab -->
+    <link rel="stylesheet" href="style.css"> <!-- Link external CSS file for styling -->
+</head>
+<body>
+    <div class="container" id="container"> <!-- Main container centering everything -->
+        <h1>Tic Tac Toe</h1> <!-- Main heading of the game -->
+        
+        <div class="board" id="board"> <!-- The game board that holds 9 boxes -->
+            <div class="cell" data-index="0"></div> <!-- Box 1 (index 0) -->
+            <div class="cell" data-index="1"></div> <!-- Box 2 (index 1) -->
+            <div class="cell" data-index="2"></div> <!-- Box 3 (index 2) -->
+            <div class="cell" data-index="3"></div> <!-- Box 4 (index 3) -->
+            <div class="cell" data-index="4"></div> <!-- Box 5 (index 4) -->
+            <div class="cell" data-index="5"></div> <!-- Box 6 (index 5) -->
+            <div class="cell" data-index="6"></div> <!-- Box 7 (index 6) -->
+            <div class="cell" data-index="7"></div> <!-- Box 8 (index 7) -->
+            <div class="cell" data-index="8"></div> <!-- Box 9 (index 8) -->
+        </div>
+
+        <p class="status" id="status">Player X's turn</p> <!-- Text showing whose turn it is -->
+        <button class="reset-btn" id="reset-btn">Restart Game</button> <!-- Button to reset the game -->
+    </div>
+
+    <!-- Hidden audio element for applause sound on win -->
+    <audio id="applause-sound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+
+    <!-- Confetti JS Library for special winning particle effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script> <!-- Link external JS file for game logic -->
+</body>
+</html>

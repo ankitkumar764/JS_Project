@@ -1,0 +1,118 @@
+/* Reset default margins and paddings for all elements to avoid spacing issues */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Include padding/border in total width/height */
+}
+
+/* Style the main background and center everything on the screen */
+body {
+    background-color: #282c34; /* Dark gray background */
+    color: white; /* White text color */
+    font-family: Arial, sans-serif; /* Use Arial font */
+    display: flex; /* Use flexbox to easily center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    height: 100vh; /* Take up 100% of the screen height */
+    transition: background 0.8s ease; /* Smooth transition for background color change */
+}
+
+/* Center elements properly inside the main game container */
+.container {
+    text-align: center; /* Center text visually inside container */
+    padding: 30px; /* Add inside spacing */
+    border-radius: 15px; /* Rounded corners for the container */
+    transition: all 0.5s ease; /* Smooth transitions for hover/win effects */
+}
+
+/* Game Title style */
+h1 {
+    margin-bottom: 20px; /* Add some space below the heading */
+    font-size: 2.5rem; /* Large font size */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3); /* Add drop shadow for popping effect */
+}
+
+/* Grid layout for the Tic Tac Toe board */
+.board {
+    display: grid; /* Use grid layout to make rows and columns */
+    grid-template-columns: repeat(3, 100px); /* Create 3 columns, each 100px wide */
+    grid-template-rows: repeat(3, 100px); /* Create 3 rows, each 100px high */
+    gap: 5px; /* Leave small gaps between the boxes which looks like grid lines */
+    background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent background */
+    padding: 10px; /* Add padding around the entire board */
+    border-radius: 15px; /* Make the board corners rounded */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Add shadow to make board look 3D */
+}
+
+/* Style for individual boxes inside the board */
+.cell {
+    background-color: #282c34; /* Dark gray to match body initially */
+    display: flex; /* Flex to center 'X' or 'O' in the box */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+    font-size: 3.5rem; /* Make the 'X' and 'O' visually large */
+    font-weight: bold; /* Make the text thick */
+    cursor: pointer; /* Show pointer hand when mouse hovers over a box */
+    color: #61dafb; /* Light blue color for 'X' and 'O' text */
+    border-radius: 8px; /* Slightly rounded corners for cells */
+    transition: background-color 0.3s, transform 0.2s; /* Smooth visual interactions */
+}
+
+.cell:hover {
+    background-color: #353b45; /* Highlight cell slightly on hover */
+}
+
+/* Style for status text message (e.g. "Player X's turn") */
+.status {
+    margin-top: 20px; /* Space above status text */
+    font-size: 1.5rem; /* Medium-large font size */
+    font-weight: bold; /* Bold text for readability */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* Text shadow for clarity */
+}
+
+/* Style for Restart Button */
+.reset-btn {
+    margin-top: 15px; /* Add space above button */
+    padding: 12px 25px; /* Inside spacing (top/bottom left/right) */
+    font-size: 1.2rem; /* Make inner text bigger */
+    background-color: #61dafb; /* Light blue background button */
+    color: #282c34; /* Text color inside button */
+    border: none; /* Remove default button border */
+    border-radius: 8px; /* Round button corners */
+    cursor: pointer; /* Show hand cursor on hover over the button */
+    font-weight: bold; /* Bold button text */
+    transition: 0.3s; /* Smooth color transition when hovering mouse */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Subtle button drop shadow */
+}
+
+/* Button style when hovering mouse over it */
+.reset-btn:hover {
+    background-color: #21a1c4; /* Change to a slightly darker blue on hover */
+    transform: translateY(-2px); /* Makes button 'jump' slightly on hover */
+}
+
+/* --- Added Special Winning Effects --- */
+
+/* Background gradient used when someone wins */
+.win-background {
+    background: linear-gradient(135deg, #1d976c 0%, #93f9b9 100%) !important;
+}
+
+/* Soft glow wrapper around the container when a game is won */
+.win-container-glow {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Green color and pop animation specifically applied to the exact 3 winning cells */
+.win-cell {
+    background-color: #4CAF50 !important; /* Green background for winning cells */
+    color: white !important; /* White text for contrast */
+    animation: pop 0.5s ease-in-out alternate infinite; /* Bouncing pop animation */
+}
+
+/* Keyframes controlling how the pop animation works */
+@keyframes pop {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); box-shadow: 0 0 20px #4CAF50; border-radius: 12px; }
+}
